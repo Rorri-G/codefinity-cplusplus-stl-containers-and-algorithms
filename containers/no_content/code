@@ -1,0 +1,32 @@
+/*
+Implementar dos funciones:
+
+Define una función llamada createSequenceque toma un argumento entero ny devuelve un std::vector<int>que contiene los números del 1a n(inclusive), en orden;
+Define una función llamada sumVectorque toma a const std::vector<int>&como argumento y devuelve la suma de sus elementos como un entero.
+    */
+#include <vector>
+#include <iostream>
+
+std::vector<int> createSequence(int n)
+{
+    std::vector<int> seq;
+    for (int i = 1; i <= n; ++i)
+        seq.push_back(i);
+
+    return seq;
+}
+
+int sumVector(const std::vector<int>& vec)
+{
+    int sum = 0;
+    for (int value : vec)
+        sum += value;
+
+    return sum;
+}
+
+int main()
+{
+    std::cout << sumVector(createSequence(25)) << std::endl;
+    return 0;
+}
