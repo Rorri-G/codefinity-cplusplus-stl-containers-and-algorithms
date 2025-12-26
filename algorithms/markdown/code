@@ -1,0 +1,30 @@
+/*
+Escriba una función llamada findIndexque tome a std::vector<int>y un intvalor como argumentos. Use el std::findalgoritmo de la Biblioteca Estándar para buscar el valor en el vector. Si se encuentra el valor, devuelva su índice; si no, devuelva -1.
+
+Utilice el std::findalgoritmo para realizar la búsqueda.
+Devuelve el índice basado en cero del elemento encontrado.
+Regresa -1si el valor no está presente en el vector.
+    */
+
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int findIndex(const std::vector<int>& vec, int value)
+{
+    // Your implementation here
+     auto it = std::find(vec.begin(), vec.end(), value);
+    if (it != vec.end())
+        return static_cast<int>(it - vec.begin());
+    return -1;
+    
+}
+
+int main()
+{
+    std::vector<int> numbers = {10, 20, 30, 40, 50};
+    std::cout << findIndex(numbers, 30) << std::endl;
+    std::cout << findIndex(numbers, 100) << std::endl;
+    std::cout << findIndex(numbers, 10) << std::endl;
+    return 0;
+}
