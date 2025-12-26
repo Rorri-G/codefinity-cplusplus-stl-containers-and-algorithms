@@ -1,0 +1,28 @@
+/*
+Se le asigna una cadena fija en la función principal. Su tarea es:
+
+Implementar una función std::string remove_duplicates(const std::string& input)que devuelva una cadena donde se eliminen todos los caracteres duplicados, conservando el orden de primera aparición;
+Imprima el resultado después de llamar remove_duplicatesa la cadena proporcionada.
+    */
+
+#include <iostream>
+#include <string>
+#include <unordered_set>
+
+std::string remove_duplicates(const std::string& input) {
+    std::string result;
+    std::unordered_set<char> seen;
+
+    for (char ch : input)
+        if (seen.insert(ch).second)
+            result += ch;
+
+    return result;
+}
+
+int main()
+{
+    std::string input = "banana";
+    std::cout << remove_duplicates(input) << std::endl;
+    return 0;
+}
